@@ -1,24 +1,54 @@
-// Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
-// keyboards, sessions, files, inline queries and everything else.
-
-import { InlineKeyboard } from "grammy"
+// 
+import { InlineKeyboard } from "grammy";
 
 export function registerCommands(bot) {
   bot.command("start", (ctx) =>
-    ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
-      reply_markup: new InlineKeyboard().text("Ping me", "ping"),
-    }),
-  )
+    ctx.reply(
+      "🕶️ CHARLIE HACKER\n\n" +
+      "🟢 SYSTEM ONLINE\n" +
+      "Welcome to the secret terminal.",
+      {
+        reply_markup: new InlineKeyboard()
+          .text("SCAN SYSTEM", "scan")
+          .row()
+          .text("SYSTEM STATUS", "status")
+      }
+    )
+  );
 
   bot.command("help", (ctx) =>
-    ctx.reply(["Commands:", "/start  say hello", "/help   this list", "/ping   check I am awake", "/id     show chat and user ids", "", "Send me any text and I echo it back."].join("\n")),
-  )
+    ctx.reply(
+      "/start - Start bot\n" +
+      "/scan - Simulated system scan\n" +
+      "/status - System status\n" +
+      "/photo - Share a photo voluntarily"
+    )
+  );
 
-  bot.command("ping", (ctx) => ctx.reply("pong"))
+  bot.command("scan", async (ctx) => {
+    await ctx.reply("🔍 Initializing scan...");
+    await ctx.reply("🟢 SCAN COMPLETE\nSimulation only.");
+  });
 
-  bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
+  bot.command("status", (ctx) =>
+    ctx.reply("🟢 CHARLIE HACKER IS ONLINE")
+  );
 
-  bot.callbackQuery("ping", (ctx) => ctx.answerCallbackQuery({ text: "pong" }))
+  bot.command("photo", (ctx) =>
+    ctx.reply("📸 Send a photo here if you want to share it.")
+  );
 
-  bot.on("message:text", (ctx) => ctx.reply(ctx.message.text))
+  bot.callbackQuery("scan", async (ctx) => {
+    await ctx.answerCallbackQuery();
+    await ctx.reply("🔍 SCAN COMPLETE\nSimulation only.");
+  });
+
+  bot.callbackQuery("status", async (ctx) => {
+    await ctx.answerCallbackQuery();
+    await ctx.reply("🟢 SYSTEM ONLINE");
+  });
+
+  bot.on("message:photo", (ctx) =>
+    ctx.reply("✅ Photo received successfully!")
+  );
 }
